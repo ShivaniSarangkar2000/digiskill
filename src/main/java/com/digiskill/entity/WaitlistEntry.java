@@ -1,75 +1,64 @@
-
 package com.digiskill.entity;
 
 import javax.persistence.*;
-import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 @Entity
-@Table(name = "workshop")
-public class Workshop {
+@Table(name = "waitlist_entry")
+public class WaitlistEntry {
 
-	@Id
-	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	private Long id;
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
 
-	private String name;
-	private LocalDate startDate;
-	private int seatsLeft;
-	private double earlyBirdPrice;
-	private double standardPrice;
+    private String name;
+    private String email;
+    private LocalDateTime timestamp;
 
-	// Getters and setters
-	public Long getId() {
-		return id;
-	}
+    // Constructors
+    public WaitlistEntry() {}
 
-	public void setId(Long id) {
-		this.id = id;
-	}
+    public WaitlistEntry(String name, String email, LocalDateTime timestamp) {
+        this.name = name;
+        this.email = email;
+        this.timestamp = timestamp;
+    }
 
-	public String getName() {
-		return name;
-	}
+    // Getters and setters
+    public Long getId() {
+        return id;
+    }
 
-	public void setName(String name) {
-		this.name = name;
-	}
+    public void setId(Long id) {
+        this.id = id;
+    }
 
-	public LocalDate getStartDate() {
-		return startDate;
-	}
+    public String getName() {
+        return name;
+    }
 
-	public void setStartDate(LocalDate startDate) {
-		this.startDate = startDate;
-	}
+    public void setName(String name) {
+        this.name = name;
+    }
 
-	public int getSeatsLeft() {
-		return seatsLeft;
-	}
+    public String getEmail() {
+        return email;
+    }
 
-	public void setSeatsLeft(int seatsLeft) {
-		this.seatsLeft = seatsLeft;
-	}
+    public void setEmail(String email) {
+        this.email = email;
+    }
 
-	public double getEarlyBirdPrice() {
-		return earlyBirdPrice;
-	}
+    public LocalDateTime getTimestamp() {
+        return timestamp;
+    }
 
-	public void setEarlyBirdPrice(double earlyBirdPrice) {
-		this.earlyBirdPrice = earlyBirdPrice;
-	}
+    public void setTimestamp(LocalDateTime timestamp) {
+        this.timestamp = timestamp;
+    }
 
-	public double getStandardPrice() {
-		return standardPrice;
-	}
-
-	public void setStandardPrice(double standardPrice) {
-		this.standardPrice = standardPrice;
-	}
-
-	@Override
-	public String toString() {
-		return "WaitlistEntry [id=" + id + ", name=" + name + ", email=" + email + ", timestamp=" + timestamp + "]";
-	}
-
+    @Override
+    public String toString() {
+        return "WaitlistEntry [id=" + id + ", name=" + name + ", email=" + email + ", timestamp=" + timestamp + "]";
+    }
 }

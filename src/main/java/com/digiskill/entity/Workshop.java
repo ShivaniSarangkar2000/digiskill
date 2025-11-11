@@ -43,7 +43,7 @@ public class Workshop {
     @Override
     public String toString() {
         return "Workshop [id=" + id + ", name=" + name + ", startDate=" + startDate +
-                ", totalSeats=" + totalSeats + ", seatsLeft=" + seatsLeft +
-                ", earlyBirdPrice=" + earlyBirdPrice + ", standardPrice=" + standardPrice + "]";
+               ", seatsLeft=" + seatsLeft + ", earlyBirdPrice=" + earlyBirdPrice +
+               ", standardPrice=" + standardPrice + "]";
     }
 }
